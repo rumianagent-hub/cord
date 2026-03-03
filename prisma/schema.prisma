@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  avatar       String?
+  status       String   @default("offline")
+  createdAt    DateTime @default(now())
+
+  ownedServers Server[]        @relation("ServerOwner")
+  memberships  ServerMember[]
+  messages     Message[]
+  sentDMs      DirectMessage[] @relation("DMSender")
+  receivedDMs  DirectMessage[] @relation("DMReceiver")
+}
+
+model Server {
+  id         String   @id @default(cuid())
+  name       String
+  icon       String?
+  inviteCode String   @unique @default(cuid())
+  ownerId    String
+  createdAt  DateTime @default(now())
+
+  owner    User           @relation("ServerOwner", fields: [ownerId], references: [id])
+  members  ServerMember[]
+  channels Channel[]
+}
+
+model ServerMember {
+  serverId String
+  userId   String
+  role     String   @default("member")
+  joinedAt DateTime @default(now())
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([serverId, userId])
+}
+
+model Channel {
+  id        String   @id @default(cuid())
+  serverId  String
+  name      String
+  type      String   @default("text")
+  createdAt DateTime @default(now())
+
+  server   Server    @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  messages Message[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  channelId String
+  userId    String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+}
+
+model DirectMessage {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  content    String
+  createdAt  DateTime @default(now())
+
+  sender   User @relation("DMSender", fields: [senderId], references: [id])
+  receiver User @relation("DMReceiver", fields: [receiverId], references: [id])
+}

@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cord-bg-primary: #313338;
+  --cord-bg-secondary: #2b2d31;
+  --cord-bg-tertiary: #1e1f22;
+  --cord-text-primary: #f2f3f5;
+  --cord-text-secondary: #b5bac1;
+  --cord-text-muted: #949ba4;
+  --cord-accent: #5865f2;
+  --cord-accent-hover: #4752c4;
+  --cord-green: #23a55a;
+  --cord-yellow: #f0b132;
+  --cord-red: #f23f43;
+  --cord-border: #3f4147;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--cord-bg-primary);
+  --color-foreground: var(--cord-text-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar: var(--cord-bg-secondary);
+  --color-sidebar-foreground: var(--cord-text-primary);
+  --color-primary: var(--cord-accent);
+  --color-primary-foreground: #ffffff;
+  --color-muted: #3f4147;
+  --color-muted-foreground: var(--cord-text-secondary);
+  --color-border: var(--cord-border);
+  --color-input: var(--cord-bg-tertiary);
+  --color-ring: var(--cord-accent);
+  --color-accent: #3f4147;
+  --color-accent-foreground: var(--cord-text-primary);
+  --color-destructive: var(--cord-red);
+  --color-destructive-foreground: #ffffff;
+  --color-popover: var(--cord-bg-secondary);
+  --color-popover-foreground: var(--cord-text-primary);
+  --color-card: var(--cord-bg-secondary);
+  --color-card-foreground: var(--cord-text-primary);
+  --color-secondary: var(--cord-bg-tertiary);
+  --color-secondary-foreground: var(--cord-text-primary);
+  --radius-lg: 0.5rem;
+  --radius-md: calc(var(--radius-lg) - 2px);
+  --radius-sm: calc(var(--radius-lg) - 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cord-bg-primary);
+  color: var(--cord-text-primary);
+  font-family: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cord-bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cord-bg-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #232428;
+}
+
+/* Custom utilities */
+.cord-hover:hover {
+  background-color: rgba(79, 84, 92, 0.32);
 }
